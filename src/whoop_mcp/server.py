@@ -244,6 +244,8 @@ def main() -> None:
             transport="http",
             host=os.getenv("MCP_HOST", "0.0.0.0"),
             port=int(os.getenv("MCP_PORT", "8080")),
+            # Machines scale to zero, so in-memory MCP sessions would not survive a stop.
+            stateless_http=True,
         )
     else:
         mcp.run()
